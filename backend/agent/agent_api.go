@@ -388,7 +388,8 @@ func tryPlanExecute(ctx context.Context, stockAiAgent *StockAiAgent, messages []
 		}
 
 		if event.Err != nil {
-			logger.SugaredLogger.Errorf("agent event error: %v", event.Err)
+			logger.SugaredLogger.Error("=== 触发NodeRunError 完整错误 ===", event.Err)
+			logger.SugaredLogger.Warnf("检测到模型终止任务(原因为: %s)，使用OpenAI流式接口兜底", event.Err.Error())
 
 			if strings.Contains(event.Err.Error(), "unmarshal plan error") ||
 				strings.Contains(event.Err.Error(), "invalid char") ||

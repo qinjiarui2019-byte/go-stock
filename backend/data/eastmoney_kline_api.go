@@ -29,7 +29,7 @@ func getRandomUA() string {
 		return randomUA
 	}
 	// 如果库获取失败，返回备用 UA
-	return "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+	return "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 }
 
 // Enhanced headers with more realistic browser characteristics

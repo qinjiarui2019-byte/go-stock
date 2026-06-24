@@ -571,7 +571,7 @@ onMounted(async () => {
   } finally {
     vipGateLoading.value = false;
   }
-  if (!vipGateOk.value) return;
+
   loadInit().catch((e) => {
     message.error(String(e?.message ?? e));
     startNewChat();

@@ -1,0 +1,9 @@
+cd /Users/mac/Documents/go-stock
+cat > debug-start.sh << 'SCRIPT'
+#!/bin/zsh
+# 杀死旧dlv进程避免端口占用
+pkill -f "dlv debug"
+# 带wails标签启动远程调试服务
+dlv debug --tags wails --gcflags="all=-N -l" --headless --listen=127.0.0.1:57859 --api-version=2 . -- dev
+SCRIPT
+chmod +x debug-start.sh

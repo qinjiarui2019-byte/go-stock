@@ -1486,7 +1486,7 @@ func (receiver StockDataApi) GetStockMinutePriceData(stockCode string) (*[]Minut
 	minuteDatas := &[]MinuteData{}
 
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 		return minuteDatas, date
 	}
 	//logger.SugaredLogger.Infof("resp:%s", resp.Body())
@@ -1556,7 +1556,7 @@ func (receiver StockDataApi) GetHK_KLineData(stockCode string, kLineType string,
 		SetHeader("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36 Edg/119.0.0.0").
 		Get(url)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 		return K
 	}
 	//logger.SugaredLogger.Infof("resp:%s", resp.Body())
@@ -1604,7 +1604,7 @@ func getSinaStockInfo(receiver StockDataApi, page, pageSize int) *[]models.SinaS
 		Get(fmt.Sprintf(url, page, pageSize))
 
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 	}
 	return infos
 }
@@ -1629,7 +1629,7 @@ func (receiver StockDataApi) getDCStockInfo(market string, page, pageSize int) {
 		SetHeader("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:146.0) Gecko/20100101 Firefox/146.0").
 		Get(sprintfUrl)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 		return
 	}
 	body := string(resp.Body())
@@ -1756,7 +1756,7 @@ func (receiver StockDataApi) GetHKStockInfo(pageSize int) {
 		SetHeader("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36 Edg/119.0.0.0").
 		Get(fmt.Sprintf(url, pageSize))
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 		return
 	}
 	js := "var " + string(resp.Body())
@@ -1788,7 +1788,7 @@ func (receiver StockDataApi) GetHKStockInfo(pageSize int) {
 				SetHeader("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36 Edg/119.0.0.0").
 				Get(urlx)
 			if err != nil {
-				//logger.SugaredLogger.Errorf("err:%s", err.Error())
+				logger.SugaredLogger.Errorf("err:%s", err.Error())
 				break
 			}
 			js = "var " + string(resp.Body())
@@ -1845,7 +1845,7 @@ func (receiver StockDataApi) GetCommonKLineData(stockCode string, kLineType stri
 		SetHeader("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36 Edg/119.0.0.0").
 		Get(url)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 		return K
 	}
 	//logger.SugaredLogger.Infof("resp:%s", resp.Body())
@@ -1971,7 +1971,7 @@ func (receiver StockDataApi) GetStockHistoryMoneyData(stockCode string) []models
 
 	resp, err := req.Get(reqURL)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 	}
 	body := string(resp.Body())
 	//logger.SugaredLogger.Infof("resp:%s", body)
@@ -1979,11 +1979,11 @@ func (receiver StockDataApi) GetStockHistoryMoneyData(stockCode string) []models
 	vm.Run("function data(res){return res};")
 	val, err := vm.Run(body)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 	}
 	value, err := val.Export()
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 	}
 	marshal, err := json.Marshal(value)
 	if err != nil {
@@ -2040,7 +2040,7 @@ func (receiver StockDataApi) GetStockMoneyData() models.StockMoneyDataResp {
 		SetHeader("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36 Edg/119.0.0.0").
 		Get(url)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 	}
 	body := string(resp.Body())
 	//logger.SugaredLogger.Infof("resp:%s", body)
@@ -2048,20 +2048,20 @@ func (receiver StockDataApi) GetStockMoneyData() models.StockMoneyDataResp {
 	vm.Run("function data(res){return res};")
 	val, err := vm.Run(body)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 	}
 	value, err := val.Export()
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 	}
 	marshal, err := json.Marshal(value)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 		return models.StockMoneyDataResp{}
 	}
 	err = json.Unmarshal(marshal, &resData)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 		return models.StockMoneyDataResp{}
 	}
 	return resData
@@ -2145,11 +2145,11 @@ func (receiver StockDataApi) GetStockConceptInfo(stockCode string) models.StockC
 		SetHeader("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:148.0) Gecko/20100101 Firefox/148.0").
 		Get(url)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 	}
 	err = json.Unmarshal(resp.Body(), &data)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 		return models.StockConceptInfoResp{}
 	}
 	return data
@@ -2172,12 +2172,12 @@ func (receiver StockDataApi) GetStockFinancialInfo(stockCode string) *models.Sto
 		//SetResult(&data).
 		Get(url)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 	}
 	//logger.SugaredLogger.Infof("resp:%s", string(resp.Body()))
 	err = json.Unmarshal(resp.Body(), &data)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 		return &models.StockFinancialInfoResp{}
 	}
 	//logger.SugaredLogger.Infof("data:%v", data)
@@ -2199,11 +2199,11 @@ func (receiver StockDataApi) GetStockHolderNum(stockCode string) *models.StockHo
 		//SetResult(&data).
 		Get(url)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 	}
 	err = json.Unmarshal(resp.Body(), &data)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 		return &models.StockHolderNumResp{}
 	}
 	return &data
@@ -2216,7 +2216,7 @@ func (receiver StockDataApi) GetIndustryValuation(bkName string) *models.Industr
 		SetHeader("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36 Edg/119.0.0.0").
 		Get(url)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 	}
 	body := string(resp.Body())
 	//logger.SugaredLogger.Infof("resp:%s", body)
@@ -2224,21 +2224,21 @@ func (receiver StockDataApi) GetIndustryValuation(bkName string) *models.Industr
 	vm.Run("function data(res){return res};")
 	val, err := vm.Run(body)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 	}
 	value, err := val.Export()
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 	}
 	marshal, err := json.Marshal(value)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 	}
 	//logger.SugaredLogger.Infof("data:%s", string(marshal))
 	data := models.IndustryValuationResp{}
 	err = json.Unmarshal(marshal, &data)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 	}
 	return &data
 }
@@ -2296,12 +2296,12 @@ func (receiver StockDataApi) GetAllStocks(page int, pageSize int, name string, t
 		SetHeader("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36 Edg/119.0.0.0").
 		Get(url)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 	}
 	data := models.AllStocksResp{}
 	err = json.Unmarshal(resp.Body(), &data)
 	if err != nil {
-		//logger.SugaredLogger.Errorf("err:%s", err.Error())
+		logger.SugaredLogger.Errorf("err:%s", err.Error())
 		return &models.AllStocksResp{}
 	}
 	//for _, info := range data.Result.Data {

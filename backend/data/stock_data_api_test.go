@@ -307,7 +307,7 @@ func TestName(t *testing.T) {
 	resty.New().SetProxy("").R().
 		SetHeader("user", "go-stock").
 		SetResult(stockBasics).
-		Get("http://8.134.249.145:18080/go-stock/stock_basic.json")
+		Get("http://127.0.0.1:18081/go-stock/stock_basic.json")
 
 	logger.SugaredLogger.Infof("%+v", stockBasics)
 	//db.Dao.Unscoped().Model(&StockBasic{}).Where("1=1").Delete(&StockBasic{})

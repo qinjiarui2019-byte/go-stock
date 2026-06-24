@@ -6,6 +6,7 @@ import (
 	"go-stock/backend/data"
 	"go-stock/backend/db"
 	"go-stock/backend/logger"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -18,7 +19,7 @@ func TestGetStockAiAgent(t *testing.T) {
 	ctx := context.Background()
 	db.Init("../../data/stock.db")
 	config := data.GetSettingConfig()
-	agentInstance := GetStockAiAgent(&ctx, *config.AiConfigs[0], "分析当前市场情绪和热点", "")
+	agentInstance := GetStockAiAgent(&ctx, *config.AiConfigs[1], "分析当前市场情绪和热点", "")
 
 	if agentInstance == nil {
 		t.Fatal("agent instance is nil")
@@ -61,7 +62,7 @@ func TestGetStockAiAgent(t *testing.T) {
 
 	default:
 		md := strings.Builder{}
-		ch := NewStockAiAgentApi().Chat("分析一下立讯精密", 2, nil)
+		ch := NewStockAiAgentApi().Chat("分析一下立讯精密", 4, nil)
 		for message := range ch {
 			logger.SugaredLogger.Infof("res:%s", message.String())
 			md.WriteString(message.String())
@@ -81,6 +82,41 @@ func TestCollapseLongMarkdownTableRunsIsolation(t *testing.T) {
 	}
 }
 
+var jsonCleanReg = regexp.MustCompile(`\{[\s\S]*?\}`)
+
+func TestOllamaSyncGenerate(t *testing.T) {
+	ctx := context.Background()
+	db.Init("../../data/stock.db")
+	settingCfg := data.GetSettingConfig()
+	// id=4 ollama 配置
+	ollamaCfg := settingCfg.AiConfigs[1]
+
+	chatModel, err := createChatModel(ctx, *ollamaCfg)
+	if err != nil {
+		t.Fatalf("创建ollama模型失败: %v", err)
+	}
+
+	msgs := []*schema.Message{
+		{
+			Role:    "system",
+			Content: settingCfg.Settings.Prompt,
+		},
+		{
+			Role:    "user",
+			Content: "分析当前市场情绪和热点",
+		},
+	}
+
+	// 使用同步Generate，不走SSE流式，不会在底层api包解析报错
+	respMsg, err := chatModel.Generate(ctx, msgs)
+	if err != nil {
+		t.Fatalf("generate 请求失败: %v", err)
+	}
+
+	// 打印完整原始输出，带引号看清末尾 p 脏字符
+	t.Logf("模型完整原生Content:\n%q", respMsg.Content)
+	t.Logf("推理思考内容:\n%q", respMsg.ReasoningContent)
+}
 func TestCollapseLongMarkdownTableRuns(t *testing.T) {
 	var b strings.Builder
 	_, _ = b.WriteString("前言\n")

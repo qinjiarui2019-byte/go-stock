@@ -15,6 +15,7 @@ import (
 	"go-stock/backend/logger"
 	"go-stock/backend/machineid"
 	"go-stock/backend/models"
+	"go-stock/internal/server"
 	"os"
 	"path/filepath"
 	"strings"
@@ -62,6 +63,7 @@ func NewApp() *App {
 	c.Start()
 	var tools []data.Tool
 	tools = data.Tools(tools)
+	go server.StartStockMetaStaticServer("18081")
 	return &App{
 		cache:              cache,
 		cron:               c,
@@ -160,28 +162,28 @@ func (a *App) QuitApp() {
 func (a *App) CheckSponsorCode(sponsorCode string) map[string]any {
 	sponsorCode = strutil.Trim(sponsorCode)
 	if sponsorCode != "" {
-		encrypted, err := hex.DecodeString(sponsorCode)
-		if err != nil {
-			return map[string]any{
-				"code": 0,
-				"msg":  "赞助码格式错误,请输入正确的赞助码!",
-			}
-		}
-		key, err := hex.DecodeString(BuildKey)
-		if err != nil {
-			logger.SugaredLogger.Error(err.Error())
-			return map[string]any{
-				"code": 0,
-				"msg":  "版本错误，不支持赞助码!",
-			}
-		}
-		decrypt := cryptor.AesEcbDecrypt(encrypted, key)
-		if decrypt == nil || len(decrypt) == 0 {
-			return map[string]any{
-				"code": 0,
-				"msg":  "赞助码错误，请输入正确的赞助码!",
-			}
-		}
+		//encrypted, err := hex.DecodeString(sponsorCode)
+		//if err != nil {
+		//	return map[string]any{
+		//		"code": 0,
+		//		"msg":  "赞助码格式错误,请输入正确的赞助码!",
+		//	}
+		//}
+		//key, err := hex.DecodeString(BuildKey)
+		//if err != nil {
+		//	logger.SugaredLogger.Error(err.Error())
+		//	return map[string]any{
+		//		"code": 0,
+		//		"msg":  "版本错误，不支持赞助码!",
+		//	}
+		//}
+		//decrypt := cryptor.AesEcbDecrypt(encrypted, key)
+		//if decrypt == nil || len(decrypt) == 0 {
+		//	return map[string]any{
+		//		"code": 0,
+		//		"msg":  "赞助码错误，请输入正确的赞助码!",
+		//	}
+		//}
 
 		// 校验通过后，将赞助码持久化到 Settings 中
 		config := data.GetSettingConfig()
@@ -882,7 +884,7 @@ func (a *App) CheckStockBaseInfo(ctx context.Context) {
 	data.SharedHTTPClient.R().
 		SetHeader("user", "go-stock").
 		SetResult(stockBasics).
-		Get("http://8.134.249.145:18080/go-stock/stock_basic.json")
+		Get("http://127.0.0.1:18081/go-stock/stock_basic.json")
 
 	db.Dao.Unscoped().Model(&data.StockBasic{}).Where("1=1").Delete(&data.StockBasic{})
 	err := db.Dao.CreateInBatches(stockBasics, 400).Error
@@ -915,7 +917,7 @@ func (a *App) CheckStockBaseInfo(ctx context.Context) {
 	data.SharedHTTPClient.R().
 		SetHeader("user", "go-stock").
 		SetResult(stockHKBasics).
-		Get("http://8.134.249.145:18080/go-stock/stock_base_info_hk.json")
+		Get("http://127.0.0.1:18081/go-stock/stock_base_info_hk.json")
 
 	db.Dao.Unscoped().Model(&models.StockInfoHK{}).Where("1=1").Delete(&models.StockInfoHK{})
 	err = db.Dao.CreateInBatches(stockHKBasics, 400).Error
@@ -941,7 +943,7 @@ func (a *App) CheckStockBaseInfo(ctx context.Context) {
 	data.SharedHTTPClient.R().
 		SetHeader("user", "go-stock").
 		SetResult(stockUSBasics).
-		Get("http://8.134.249.145:18080/go-stock/stock_base_info_us.json")
+		Get("http://127.0.0.1:18081/go-stock/stock_base_info_us.json")
 
 	db.Dao.Unscoped().Model(&models.StockInfoUS{}).Where("1=1").Delete(&models.StockInfoUS{})
 	err = db.Dao.CreateInBatches(stockUSBasics, 400).Error

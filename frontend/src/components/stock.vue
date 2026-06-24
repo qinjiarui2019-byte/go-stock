@@ -79,8 +79,6 @@ import StockLightweightKlineChart from "./StockLightweightKlineChart.vue";
 const route = useRoute()
 const router = useRouter()
 
-const danmus = ref([])
-const ws = ref(null)
 const dialog = useDialog()
 const toolbars = [0];
 
@@ -587,26 +585,7 @@ onMounted(() => {
     refreshEffectiveVip()
   })
   // 创建 WebSocket 连接
-  ws.value = new WebSocket('ws://8.134.249.145:16688/ws'); // 替换为你的 WebSocket 服务器地址
-  //ws.value = new WebSocket('ws://localhost:16688/ws'); // 替换为你的 WebSocket 服务器地址
 
-  ws.value.onopen = () => {
-    //console.log('WebSocket 连接已打开');
-  };
-
-  ws.value.onmessage = (event) => {
-    if (data.enableDanmu) {
-      danmus.value.push(event.data);
-    }
-  };
-
-  ws.value.onerror = (error) => {
-    console.error('WebSocket 错误:', error);
-  };
-
-  ws.value.onclose = () => {
-    //console.log('WebSocket 连接已关闭');
-  };
 })
 // 清理拖拽事件监听器
 // 清理拖拽事件监听器
@@ -660,7 +639,7 @@ function initDraggableTabs() {
 onBeforeUnmount(() => {
   // //console.log(`the component is now unmounted.`)
   //clearInterval(ticker.value)
-  ws.value.close()
+
   message.destroyAll()
   notify.destroyAll()
   clearInterval(feishiInterval.value)
@@ -770,12 +749,6 @@ function removeMonitor(code, name, key) {
 }
 
 
-function SendDanmu() {
-  //danmus.value.push(data.name)
-  //console.log("SendDanmu",data.name)
-  //console.log("SendDanmu-readyState", ws.value.readyState)
-  ws.value.send(data.name)
-}
 
 function getStockList(value) {
 
@@ -2329,15 +2302,6 @@ watch(modalShow6, (newVal) => {
 </script>
 
 <template>
-  <vue-danmaku v-model:danmus="danmus" useSlot
-               style="height:100px; width:100%;z-index: 9;position:absolute; top: 400px; pointer-events: none;">
-    <template v-slot:dm="{ index, danmu }">
-      <n-gradient-text type="info">
-        <n-icon :component="ChatboxOutline"/>
-        {{ danmu }}
-      </n-gradient-text>
-    </template>
-  </vue-danmaku>
   <n-tabs type="card" style="--wails-draggable:no-drag" animated addable :data-currentGroupId="currentGroupId"
           :value="String(currentGroupId)" @add="addTab" @update:value="updateTab" placement="top" @close="(key)=>{delTab(key)}">
 
@@ -2665,10 +2629,6 @@ watch(modalShow6, (newVal) => {
         </template>
         <span>输入股票名称/代码关键词开始吧~~~</span>
       </n-popover>
-
-      <n-button type="info" @click="SendDanmu" v-if="data.enableDanmu">
-        <n-icon :component="ChatboxOutline"/> &nbsp;发送弹幕
-      </n-button>
     </n-input-group>
     <!--    </n-card>-->
   </div>

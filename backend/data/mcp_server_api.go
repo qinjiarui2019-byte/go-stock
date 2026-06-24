@@ -146,6 +146,13 @@ func parseMCPHeaders(headersStr string) map[string]string {
 
 func CreateMCPClient(server *models.MCPServer) (*client.Client, error) {
 	headers := parseMCPHeaders(server.Headers)
+	if server.Env != "" {
+		var env map[string]string
+		_ = json.Unmarshal([]byte(server.Env), &env)
+		if apiKey, ok := env["API_KEY"]; ok && apiKey != "" {
+			headers["Authorization"] = "Bearer " + apiKey
+		}
+	}
 
 	switch server.Type {
 	case "sse":
